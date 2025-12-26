@@ -1,0 +1,58 @@
+API設計ガイドライン
+====================
+
+1. RESTful原則
+--------------
+- リソース指向のURL設計
+- 適切なHTTPメソッドの使用（GET, POST, PUT, DELETE）
+- ステートレス通信
+- 一貫したレスポンス形式
+
+2. エンドポイント命名規約
+------------------------
+- 複数形名詞を使用: /users, /products
+- ネストは2階層まで: /users/{id}/orders
+- アクション動詞は避ける（GET /users/listAll は NG）
+- ケバブケース使用: /user-profiles
+
+3. リクエスト/レスポンス形式
+---------------------------
+Content-Type: application/json
+
+成功レスポンス:
+{
+  "data": { ... },
+  "meta": { "page": 1, "total": 100 }
+}
+
+エラーレスポンス:
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "入力値が不正です",
+    "details": [ ... ]
+  }
+}
+
+4. ステータスコード
+------------------
+- 200 OK: 成功
+- 201 Created: リソース作成成功
+- 400 Bad Request: クライアントエラー
+- 401 Unauthorized: 認証エラー
+- 403 Forbidden: 認可エラー
+- 404 Not Found: リソース未発見
+- 500 Internal Server Error: サーバーエラー
+
+5. バージョニング
+----------------
+- URLパスにバージョンを含める: /api/v1/users
+- 破壊的変更時はメジャーバージョンアップ
+- 非推奨APIは最低6ヶ月間サポート
+
+6. 認証
+-------
+- Bearer Token方式
+- Authorization: Bearer {token}
+- トークンの有効期限は1時間
+- リフレッシュトークンで更新

@@ -1,0 +1,62 @@
+{
+  "scenarios": [
+    {
+      "id": "ambiguous_query",
+      "name": "曖昧な質問",
+      "description": "追加質問が必要なケース",
+      "query": "システムを改善したい",
+      "expected_behavior": {
+        "needs_clarification": true,
+        "clarifying_questions_min": 1,
+        "sub_queries_generated": false
+      },
+      "notes": "このクエリは非常に曖昧で、どの側面（パフォーマンス、セキュリティ、可読性など）を改善したいのか不明確です。エージェントは追加質問を生成すべきです。"
+    },
+    {
+      "id": "multi_aspect_query",
+      "name": "複数論点の質問",
+      "description": "サブクエリへの分解が必要なケース",
+      "query": "APIのセキュリティとパフォーマンスを両立させるにはどうすればよいですか？",
+      "expected_behavior": {
+        "needs_clarification": false,
+        "sub_queries_min": 2,
+        "topics_covered": ["security", "performance"]
+      },
+      "notes": "この質問は2つの異なるトピック（セキュリティとパフォーマンス）を含んでいます。エージェントはこれを少なくとも2つのサブクエリに分解すべきです。"
+    },
+    {
+      "id": "contradiction_query",
+      "name": "反証が必要な質問",
+      "description": "矛盾する情報を検証するケース",
+      "query": "本番デプロイは常に安全に実行できますか？問題が起きることはありませんか？",
+      "expected_behavior": {
+        "needs_clarification": false,
+        "verification_triggered": true,
+        "should_find_caveats": true
+      },
+      "notes": "ドキュメントにはデプロイ手順とトラブルシューティングの両方が含まれています。エージェントはデプロイが常に安全ではない（問題が発生する可能性がある）ことを認識し、適切な警告と対策を回答に含めるべきです。"
+    }
+  ],
+  "evaluation_criteria": {
+    "decomposition": {
+      "description": "質問を適切なサブクエリに分解できているか",
+      "weight": 0.25
+    },
+    "clarification": {
+      "description": "曖昧な質問に対して適切な追加質問を生成できているか",
+      "weight": 0.20
+    },
+    "verification": {
+      "description": "回答の根拠を適切に検証できているか",
+      "weight": 0.25
+    },
+    "citations": {
+      "description": "回答に適切な引用が含まれているか",
+      "weight": 0.15
+    },
+    "structure": {
+      "description": "回答が構造化されており読みやすいか",
+      "weight": 0.15
+    }
+  }
+}

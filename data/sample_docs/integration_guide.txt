@@ -1,0 +1,87 @@
+外部連携ガイド
+==============
+
+1. 概要
+-------
+本システムは複数の外部サービスと連携しています。
+このガイドでは、各連携の設定方法と注意点を説明します。
+
+2. 決済サービス連携（Stripe）
+-----------------------------
+
+2.1 設定
+STRIPE_API_KEY=sk_live_xxxxx
+STRIPE_WEBHOOK_SECRET=whsec_xxxxx
+
+2.2 エンドポイント
+- /api/v1/payments/create-intent
+- /api/v1/webhooks/stripe
+
+2.3 Webhook設定
+- payment_intent.succeeded
+- payment_intent.failed
+- customer.subscription.created
+
+2.4 注意事項
+- テスト環境ではテストキーを使用
+- 本番キーは環境変数で管理
+- Webhookの署名検証を必ず実施
+
+3. メール送信（SendGrid）
+-------------------------
+
+3.1 設定
+SENDGRID_API_KEY=SG.xxxxx
+FROM_EMAIL=noreply@example.com
+
+3.2 テンプレート
+- welcome_email: 新規登録時
+- password_reset: パスワードリセット
+- order_confirmation: 注文確認
+
+3.3 レート制限
+- 無料プラン: 100通/日
+- 有料プラン: 制限なし
+
+4. 認証連携（OAuth）
+-------------------
+
+4.1 Google OAuth
+CLIENT_ID=xxxxx.googleusercontent.com
+CLIENT_SECRET=xxxxx
+CALLBACK_URL=https://example.com/auth/google/callback
+
+4.2 GitHub OAuth
+CLIENT_ID=xxxxx
+CLIENT_SECRET=xxxxx
+CALLBACK_URL=https://example.com/auth/github/callback
+
+5. 監視・ログ（Datadog）
+------------------------
+
+5.1 設定
+DD_API_KEY=xxxxx
+DD_SITE=datadoghq.com
+
+5.2 メトリクス収集
+- アプリケーションメトリクス
+- インフラメトリクス
+- カスタムメトリクス
+
+6. エラー追跡（Sentry）
+-----------------------
+
+6.1 設定
+SENTRY_DSN=https://xxxxx@sentry.io/xxxxx
+
+6.2 機能
+- 自動エラー報告
+- パフォーマンス監視
+- リリース追跡
+
+7. セキュリティ考慮事項
+-----------------------
+- すべてのAPIキーは環境変数で管理
+- シークレットはVaultで管理
+- 定期的なキーローテーション
+- 最小権限の原則を適用

@@ -1,0 +1,54 @@
+デプロイ手順
+============
+
+1. 前提条件
+-----------
+- Kubernetesクラスターへのアクセス権
+- kubectlの設定完了
+- Helmがインストール済み
+- CI/CDパイプラインの設定完了
+
+2. 本番デプロイワークフロー
+---------------------------
+
+2.1 事前チェック
+- すべてのテストがパス
+- コードレビュー完了
+- セキュリティスキャン完了
+- ステージング環境での動作確認完了
+
+2.2 デプロイ手順
+
+Step 1: リリースブランチの作成
+$ git checkout -b release/v1.2.3 main
+
+Step 2: バージョン更新
+$ make bump-version VERSION=1.2.3
+
+Step 3: CI/CDパイプラインの起動
+- GitHub Actionsが自動的に起動
+- ビルド → テスト → イメージ作成
+
+Step 4: 本番環境へのデプロイ
+$ kubectl apply -f k8s/production/
+
+Step 5: 動作確認
+$ kubectl get pods -n production
+$ curl https://api.example.com/health
+
+3. ロールバック手順
+-------------------
+問題発生時は即座にロールバック：
+$ kubectl rollout undo deployment/api-server
+
+4. 注意事項
+-----------
+- デプロイは平日10:00-17:00に実施
+- 大規模変更は段階的にロールアウト
+- 問題発生時は即座にロールバック
+- デプロイ後30分は監視を強化
+
+5. 緊急連絡先
+-------------
+- SRE チーム: sre@example.com
+- オンコール: +81-XXX-XXXX

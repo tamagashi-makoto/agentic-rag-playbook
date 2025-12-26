@@ -1,0 +1,96 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentic-rag-playbook"
+version = "0.1.0"
+description = "Production-ready Agentic RAG demonstration with planning, retrieval, verification, and structured responses"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Your Name", email = "your.email@example.com" }
+]
+keywords = ["rag", "agentic", "llm", "faiss", "fastapi", "streamlit"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "fastapi>=0.109.0",
+    "uvicorn[standard]>=0.27.0",
+    "streamlit>=1.30.0",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "python-dotenv>=1.0.0",
+    "httpx>=0.26.0",
+    # Embeddings
+    "sentence-transformers>=2.2.0",
+    "torch>=2.1.0",
+    # Vector DB
+    "faiss-cpu>=1.7.4",
+    "chromadb>=0.4.22",
+    # Document processing
+    "pypdf>=3.17.0",
+    # Logging and monitoring
+    "structlog>=24.1.0",
+    "python-json-logger>=2.0.0",
+    # Utilities
+    "tenacity>=8.2.0",
+    "aiofiles>=23.2.0",
+    "python-multipart>=0.0.6",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.10.0"]
+anthropic = ["anthropic>=0.18.0"]
+google = ["google-generativeai>=0.3.0"]
+all-llms = [
+    "openai>=1.10.0",
+    "anthropic>=0.18.0",
+    "google-generativeai>=0.3.0",
+]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.1.0",
+    "mypy>=1.8.0",
+    "pre-commit>=3.6.0",
+]
+
+[project.scripts]
+agentic-rag = "app.main:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/agentic-rag-playbook"
+Documentation = "https://github.com/yourusername/agentic-rag-playbook#readme"
+Repository = "https://github.com/yourusername/agentic-rag-playbook"
+Issues = "https://github.com/yourusername/agentic-rag-playbook/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "C4", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-v --tb=short"
